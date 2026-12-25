@@ -1,3 +1,10 @@
+# A Skip List implementation using [PyOZ](https://github.com/pyozig/PyOZ) (Zig + Python).
+
+## Video
+[Watch the implementation](https://youtu.be/rKb-901FuXo)
+
+---
+
 # skiplist_pyoz
 
 A Python extension module built with [PyOZ](https://github.com/pyozig/PyOZ).
