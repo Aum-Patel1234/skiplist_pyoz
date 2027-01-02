@@ -54,6 +54,15 @@ pub fn SkipList(comptime T: type) type {
                 ._prng = std.Random.DefaultPrng.init(42),
             };
         }
+        pub fn __del__(self: *Self) void {
+            std.debug.print("Cleaning  up the Skiplist.\n", .{});
+            var temp: ?*Node(T) = self._head;
+            const allocator = std.heap.page_allocator;
+            while (temp) |node| {
+                temp = node.levels[0];
+                node.delete_node(allocator);
+            }
+        }
 
         fn fill_prev_nodes(self: Self, prev_nodes: *[LEVEL_MAX]?*Node(T), val: T, size: usize) *Node(T) {
             for (0..LEVEL_MAX) |i|
@@ -126,6 +135,8 @@ pub fn SkipList(comptime T: type) type {
                 for (0..next_nod.levels.len) |i| {
                     prev_nodes[i].?.levels[i] = next_nod.levels[i];
                 }
+                const allocator = std.heap.page_allocator;
+                next_nod.delete_node(allocator);
 
                 return true;
             } else return false;

@@ -1,7 +1,7 @@
 # A Skip List implementation using [PyOZ](https://github.com/pyozig/PyOZ) (Zig + Python).
 
 ## Video
-[Watch the implementation](https://youtu.be/rKb-901FuXo)
+[Watch the implementation](https://youtu.be/ZgJ1YEgE2fE)
 
 ---
 
